@@ -1,0 +1,53 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/matrix_transform.h>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+    chosen {
+        zmk,kscan = &arcade_kscan;
+        zmk,matrix-transform = &arcade_transform;
+    };
+
+    arcade_transform: matrix_transform {
+        compatible = "zmk,matrix-transform";
+        rows = <1>;
+        columns = <12>;
+        map = <
+            RC(0, 0) RC(0, 1) RC(0, 2) RC(0, 3)
+            RC(0, 4) RC(0, 5) RC(0, 6) RC(0, 7)
+            RC(0, 8) RC(0, 9) RC(0, 10) RC(0, 11)
+        >;
+    };
+
+    arcade_kscan: kscan {
+        compatible = "zmk,kscan-gpio-direct";
+        wakeup-source;
+        debounce-press-ms = <5>;
+        debounce-release-ms = <5>;
+        input-gpios =
+            <&gpio0 8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+            <&gpio0 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+            <&gpio0 17 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+            <&gpio0 20 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+            <&gpio0 22 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+            <&gpio0 24 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+            <&gpio1 0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+            <&gpio0 11 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+            <&gpio1 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+            <&gpio1 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+            <&gpio1 11 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+            <&gpio1 13 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+                &kp Q &kp W &kp E &kp R &kp T &kp Y
+                &kp I &kp K &kp J &kp L &kp SPACE &kp N6
+            >;
+        };
+    };
+};
